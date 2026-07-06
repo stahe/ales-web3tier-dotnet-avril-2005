@@ -1587,7 +1587,7 @@
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000003DA0000013206F93492.png" width="493" height="153" style="display:inline-block; margin:4px;width:13.044cm;height:4.048cm;" class="odt-zoomable" data-zoom-src="images/10000000000003DA0000013206F93492.png" /></td></tr></table>
 
 <p>La elección de una implementación específica se realizará mediante un archivo de configuración <strong>de Spring</strong>. Para demostrar que, al probar la aplicación web, lo único que importa es la interfaz de acceso a los datos y no su clase de implementación, primero implementaremos la fuente de datos mediante un objeto simple [ArrayList]. Posteriormente, presentaremos una solución basada en SGBD.</p>
-<h4 id="1433-la-clase-de-implementacion-articlesdaoarraylist">1.4.3.3. <span style="color: #4f81bd"><strong>La clase de implementación [ArticlesDaoArrayList]</strong></span></h4>
+<h4 id="1433-la-clase-de-implementacion-articlesdaoarraylist">1.4.3.3. <span style="color: #4f81bd">La clase de implementación [ArticlesDaoArrayList]</span></h4>
 <p>La clase de implementación [ArticlesDaoArrayList] se define de la siguiente manera:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="k">Imports</span><span class="w"> </span><span class="nn">System</span>
 <a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="k">Imports</span><span class="w"> </span><span class="nn">System.Collections</span>
@@ -2670,7 +2670,7 @@
 <p>Luego, con la aplicación [Nunit-Gui], cargamos este archivo DLL y ejecutamos las pruebas:</p>
 <p><img src="images/1000000000000285000000F7C937C39F.png" width="645" height="247" style="width:17.064cm;height:6.533cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000285000000F7C937C39F.png" /></p>
 <p>El lector que visualice este documento en pantalla podrá ver que todas las pruebas se han realizado con éxito. A partir de ahora, consideraremos que contamos con una capa [domain] operativa.</p>
-<h3 id="145-conclusion">1.4.5. <span style="color: #4f81bd"><strong>Conclusión</strong></span></h3>
+<h3 id="145-conclusion">1.4.5. <span style="color: #4f81bd">Conclusión</span></h3>
 <p>Recordemos que queremos construir la siguiente aplicación web de tres capas:</p>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000006EF000001DAB3EA4B88.png" width="680" height="182" style="display:inline-block; margin:4px;width:17.997cm;height:4.805cm;" class="odt-zoomable" data-zoom-src="images/10000000000006EF000001DAB3EA4B88.png" /></td></tr></table>
 
@@ -2746,8 +2746,8 @@
 </code></pre></div>
 </div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">El cliente ha terminado sus compras</div><div style="margin:0 0 0.5em 0"> y pasa a la etapa de pago</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">- actualiza en la base de datos los inventarios</div><div style="margin:0 0 0.5em 0">de los artículos comprados</div><div style="margin:0 0 0.5em 0">- vacía el carrito del cliente de los artículos</div><div style="margin:0 0 0.5em 0">cuya compra se ha validado</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">- [LISTE]</div><div style="margin:0 0 0.5em 0">- [ERREURS]</div></td></tr></table>
 
-<p><span id="config" name="config" class="odt-bookmark-anchor"></span>
-<span id="ref818034331" name="ref818034331" class="odt-bookmark-anchor"></span></p>
+<p><span id="ref818034331" name="ref818034331" class="odt-bookmark-anchor"></span>
+<span id="config" name="config" class="odt-bookmark-anchor"></span></p>
 <h3 id="153-configuracion-de-la-aplicacion">1.5.3. <span style="color: #4f81bd">Configuración de la aplicación</span></h3>
 <p>Buscaremos configurar la aplicación de manera que sea lo más flexible posible ante cambios tales como:</p>
 <ol>
@@ -2820,7 +2820,7 @@
 <p>Para tener acceso a la capa [métier], una clase de la capa [web] podrá solicitar el singleton [articlesDomain]. Spring creará entonces un objeto de tipo [istia.st.articles.domain.AchatsArticles]. Para esta instanciación, necesita un objeto de tipo [articlesDao], es decir, un objeto de tipo [istia.st.articles.dao.ArticlesDaoArrayList]. Spring creará entonces un objeto de ese tipo. Al final de la operación, la capa [web], que solicitó el singleton [articlesDomain], cuenta con toda la cadena que la conecta con la fuente de datos:</p>
 <table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000006D900000106B3046E45.png" width="680" height="102" style="display:inline-block; margin:4px;width:17.997cm;height:2.688cm;" class="odt-zoomable" data-zoom-src="images/10000000000006D900000106B3046E45.png" /></td></tr></table>
 
-<h4 id="1533-los-cambios-relacionados-con-el-sgbd-o-con-la-base-de-datos">1.5.3.3. <span style="color: #4f81bd"><strong>Los cambios relacionados con el SGBD o con la base de datos</strong></span></h4>
+<h4 id="1533-los-cambios-relacionados-con-el-sgbd-o-con-la-base-de-datos">1.5.3.3. <span style="color: #4f81bd">Los cambios relacionados con el SGBD o con la base de datos</span></h4>
 <p>Este punto se omitirá aquí, ya que nos encontramos en una aplicación de prueba sin SGBD. En una segunda etapa abordaremos la implementación de una capa [dao] basada en un SGBD. </p>
 <h3 id="154-la-biblioteca-de-etiquetas-asp">1.5.4. <span style="color: #4f81bd">La biblioteca de etiquetas &lt;asp:&gt;</span></h3>
 <p>Consideremos la vista [ERREURS] que muestra una lista de errores:</p>
@@ -3334,7 +3334,7 @@
 </code></pre></div>
 </div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">etiqueta</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>lblMsgQte</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">posible mensaje de error</div></td></tr></table>
 
-<h5 id="15633-el-codigo-de-presentacion-infosaspx">1.5.6.3.3. <span style="color: #243f60"><strong><em>El código de presentación [infos.aspx]</em></strong></span></h5>
+<h5 id="15633-el-codigo-de-presentacion-infosaspx">1.5.6.3.3. <span style="color: #243f60">El código de presentación [infos.aspx]</span></h5>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-96-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-96-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-96-3"> 3</a></span>
@@ -3598,7 +3598,7 @@
 </code></pre></div>
 </div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">etiqueta</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>lblTotal</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Mostrar el monto a pagar</div></td></tr></table>
 
-<h5 id="15643-el-codigo-de-presentacion-panieraspx">1.5.6.4.3. <span style="color: #243f60"><strong><em>El código de presentación [panier.aspx]</em></strong></span></h5>
+<h5 id="15643-el-codigo-de-presentacion-panieraspx">1.5.6.4.3. <span style="color: #243f60">El código de presentación [panier.aspx]</span></h5>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-104-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-104-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-104-3"> 3</a></span>
@@ -4063,7 +4063,7 @@
   </li>
 </ul>
 
-<h4 id="1571-el-controlador-globalasaxvb">1.5.7.1. <span style="color: #4f81bd"><strong>El controlador [global.asax.vb]</strong></span></h4>
+<h4 id="1571-el-controlador-globalasaxvb">1.5.7.1. <span style="color: #4f81bd">El controlador [global.asax.vb]</span></h4>
 <p>Cuando la aplicación recibe su primera solicitud, se ejecuta el procedimiento [Application_Start] del archivo [global.asax.vb]. Esto ocurrirá solo una vez. El procedimiento [Application_Start] tiene como objetivo inicializar los objetos necesarios para la aplicación web, los cuales serán compartidos en modo de solo lectura por todos los hilos de los clientes. Estos objetos compartidos pueden ubicarse en dos lugares:</p>
 <ul>
   <li>los campos privados del controlador
@@ -4269,7 +4269,7 @@
   </li>
 </ul>
 
-<h4 id="1572-el-controlador-mainaspxvb">1.5.7.2. <span style="color: #4f81bd"><strong>El controlador [main.aspx.vb]</strong></span></h4>
+<h4 id="1572-el-controlador-mainaspxvb">1.5.7.2. <span style="color: #4f81bd">El controlador [main.aspx.vb]</span></h4>
 <p>El controlador [main.aspx.vb] procesa todas las solicitudes de los clientes. De hecho, todas estas tienen el formato [/webarticles/main.aspx?action=XX]. Una solicitud se procesará de la siguiente manera:</p>
 <ul>
   <li>se verificará el objeto [erreurs] del contexto de la aplicación. Si no está vacío, significa que se produjeron errores durante la inicialización de la aplicación y que esta no puede funcionar. En ese caso, se enviará, como respuesta, la vista [ERREURS].
